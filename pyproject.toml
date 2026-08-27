@@ -3,7 +3,7 @@ name = "intelligent-demand-forecast"
 version = "0.1.0"
 description = "Predictive Intelligence for demand forecasting"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
@@ -15,7 +15,6 @@ dependencies = [
     "xgboost>=2.1",
     "lightgbm>=4.3",
     "statsmodels>=0.14",
-    "shap>=0.44",
     "fastapi>=0.112",
     "uvicorn[standard]>=0.30",
     "httpx>=0.27",
@@ -44,6 +43,7 @@ dev = [
     "jupyter>=1.0",
 ]
 dashboard = ["streamlit>=1.37", "plotly>=5.22"]
+explainability = ["shap>=0.44"]
 
 [build-system]
 requires = ["setuptools>=69", "wheel"]
@@ -63,7 +63,7 @@ dev-dependencies = [
 ]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py311"
 line-length = 100
 select = [
     "E", "W", "F", "I", "N", "UP", "B", "C4", "T20", "SIM", "ARG"
@@ -71,7 +71,7 @@ select = [
 ignore = ["E501", "B008"]
 
 [tool.mypy]
-python-version = "3.12"
+python-version = "3.11"
 warn-return-any = true
 warn-unused-configs = true
 disallow-incomplete-defs = true

@@ -1,4 +1,7 @@
+from datetime import datetime
+from typing import Optional
 from fastapi import APIRouter, HTTPException, status
+from sqlalchemy import select
 from app.api.schemas import ReorderRecommendationResponse, ErrorResponse
 from app.domain.models import Product
 from app.infrastructure.database import async_session_maker
@@ -10,7 +13,6 @@ router = APIRouter()
 async def get_product_db(product_id: str) -> Optional[Product]:
     """Get product from database."""
     async with async_session_maker() as session:
-        from app.domain.models import Product
         stmt = select(Product).where(Product.id == product_id)
         result = await session.execute(stmt)
         return result.scalar_one_or_none()
@@ -40,5 +42,5 @@ async def get_reorder_recommendation(product_id: str):
         coverage_days=0.0,
         urgency="low",
         reasoning="No reorder recommendation available. Generate forecast first to get recommendation.",
-        calculated_at=datetime.utcnow() if False else None,  # placeholder
+        calculated_at=datetime.utcnow(),
     )

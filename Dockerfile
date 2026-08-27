@@ -1,12 +1,11 @@
-FROM python:3.12-slim
+# Use a pre-built image with uv for fast package installation
+FROM python:3.11-slim AS base
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    POETRY_VERSION=1.8.3 \
-    POETRY_HOME="/opt/poetry" \
-    POETRY_VIRTUALENVS_CREATE=false
+    PIP_PREFER_BINARY=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
@@ -14,14 +13,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN curl -sSL https://install.python-poetry.org | python3 - \
-    && ln -s /opt/poetry/bin/poetry /usr/local/bin/poetry
-
 WORKDIR /app
 
-COPY pyproject.toml poetry.lock* ./
+# Copy requirements first for better caching
+COPY requirements.txt ./
 
-RUN poetry install --only=main --no-interaction --no-ansi
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir --prefer-binary -r requirements.txt
 
 COPY . .
 

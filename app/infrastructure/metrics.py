@@ -50,7 +50,7 @@ class MetricsMiddleware(BaseHTTPMiddleware):
         return response
 
 
-def setup_metrics(app: FastAPI) -> None:
+def create_metrics_middleware(app: FastAPI) -> None:
     app.add_middleware(MetricsMiddleware)
 
     @app.get("/metrics/info")

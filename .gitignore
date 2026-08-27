@@ -39,10 +39,24 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Environment
+# Environment & Secrets
 .env
 .env.local
 .env.*.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+*.secret
+
+# Dependency lock files (contain exact versions)
+uv.lock
+poetry.lock
+Pipfile.lock
 
 # Data
 data/raw/*
@@ -55,12 +69,15 @@ data/features/*
 # MLflow
 mlruns/
 mlartifacts/
+mlflow.db
 
 # Docker
 .docker/
+docker-compose.override.yml
 
 # Logs
 *.log
+logs/
 
 # OS
 .DS_Store
@@ -72,3 +89,35 @@ Thumbs.db
 # Database
 *.db
 *.sqlite
+*.sqlite3
+
+# IDE/Editor specific
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+temp/
+
+# Coverage reports
+coverage.xml
+*.cover
+
+# Type checking
+*.pyc
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Profiling
+*.prof
+.prof
+
+# Package distribution
+*.whl
+*.tar.gz
+
+# CI/CD
+.github/workflows/*.local.yml

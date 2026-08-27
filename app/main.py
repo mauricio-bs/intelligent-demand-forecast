@@ -6,13 +6,12 @@ from prometheus_client import make_asgi_app
 from app.config import settings
 from app.api.routes import health, products, forecasts, inventory, recommendations, explanations
 from app.infrastructure.database import init_db, close_db
-from app.infrastructure.metrics import setup_metrics
+from app.infrastructure.metrics import create_metrics_middleware
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
-    setup_metrics(app)
     yield
     await close_db()
 
@@ -34,6 +33,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    create_metrics_middleware(app)
 
     metrics_app = make_asgi_app()
     app.mount("/metrics", metrics_app)
